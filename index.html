@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Medical Report Summarizer - Analyze long medical reports instantly with smart summarization.">
+    <title>Medical Report Summarizer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fa-solid fa-notes-medical"></i>
+                <span>MedSum</span>
+            </div>
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Medical Report Summarizer</h1>
+                <p class="tagline">Analyze long medical reports instantly with smart summarization.</p>
+            </div>
+            <div class="hero-bg"></div>
+        </section>
+
+        <section class="summarizer-app" id="app">
+            <div class="container app-grid">
+                <!-- Input Section -->
+                <div class="input-card">
+                    <div class="card-header">
+                        <h2><i class="fa-regular fa-file-text"></i> Input Report</h2>
+                        <span class="badge">Paste Text Below</span>
+                    </div>
+                    <textarea id="inputText" placeholder="Paste your medical report here..." spellcheck="false"></textarea>
+                    <div class="controls">
+                        <div class="length-selector">
+                            <label for="summaryLength">Summary Length:</label>
+                            <select id="summaryLength">
+                                <option value="short">Short</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="long">Long</option>
+                            </select>
+                        </div>
+                        <div class="text-stats">
+                            <span id="inputWordCount">0 words</span>
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="btnSummarize" class="btn btn-primary">
+                            <i class="fa-solid fa-magic-wand-sparkles"></i> Summarize
+                        </button>
+                        <button id="btnClear" class="btn btn-secondary">
+                            <i class="fa-solid fa-trash-can"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="output-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-align-left"></i> Summary</h2>
+                        <div class="output-actions">
+                            <button id="btnCopy" class="icon-btn" title="Copy to Clipboard">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button id="btnDownload" class="icon-btn" title="Download as Text">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="summaryOutput" class="summary-box placeholder">
+                        Your summary will appear here...
+                    </div>
+                     <div class="output-footer">
+                         <span id="outputWordCount">0 words</span>
+                         <div id="loadingIndicator" class="loading hidden">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Use MedSum?</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3>Fast Summarization</h3>
+                        <p>Get instant insights from lengthy reports.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h3>Medical Focused</h3>
+                        <p>Designed specifically for medical terminology.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is processed locally and securely.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <p>Paste your medical report</p>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <p>Click Summarize</p>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <p>Get instant result</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h3>MedSum</h3>
+                <p>A tool for medical students and professionals to simplify report analysis.</p>
+            </div>
+            <div class="footer-contact">
+                <p>Contact: support@medsum.com</p>
+                <p>&copy; 2026 Medical Report Summarizer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
